@@ -13,27 +13,25 @@
   <a href="/projects/?team=monymony">← monymony 프로젝트 목록</a>
   <div class="case-cover"><p class="eyebrow">monymony</p>
   <h1>온보딩·배포·모니터링 개선</h1>
-  <p class="lead">입사 초기에 배포 장애를 팀과 함께 추적하고 빌드 버전과 로그를 정리했습니다. 온보딩에 필요한 문서도 한곳에 모아 AI 스킬로 만들었습니다.</p>
   <div class="tags"><a href="/projects/?tag=%EC%8A%A4%EC%BC%80%EC%9D%BC+%EC%95%84%EC%9B%83">#스케일 아웃</a><a href="/projects/?tag=%EB%B0%B0%ED%8F%AC+%EB%B3%B5%EA%B5%AC">#배포 복구</a><a href="/projects/?tag=%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4+%EB%B2%84%EC%A0%84+%EA%B2%80%EC%A6%9D">#인스턴스 버전 검증</a></div></div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>입사 직후 팀과 함께 배포 장애를 추적하고, 복구 뒤 빌드 버전 관리와 로그 검색을 개선했습니다. 새로 합류한 사람이 참고할 온보딩 자료도 정리했습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">빌드한 날 저녁, 일부 사용자에게만 생긴 오류</h2>
+    <h2 id="problem">문제 상황</h2>
     <p>입사한 지 사흘째였습니다. 오후 두 시쯤 빌드만 해둔 상태였고, 퇴근 후 사용자 문의가 들어오면서 일부 사용자에게 문제가 생긴 걸 알았습니다.</p>
     <p>팀과 함께 AWS 모니터링을 보니 저녁 여섯 시쯤 사용자가 늘면서 스케일 아웃이 일어났고, 그 시점에 문제가 시작됐습니다.</p>
   </section>
   <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">기존 인스턴스와 새 인스턴스의 버전 비교</h2>
-    <p>오후에 배포한 적이 없는데 저녁에 생긴 인스턴스에서 문제가 나타났습니다. 팀과 함께 Elastic Beanstalk의 기존 인스턴스와 새 인스턴스에서 실제 실행 중인 빌드 버전을 대조했습니다. 스케일 아웃 전후로 서로 다른 버전이 트래픽을 받고 있었습니다.</p>
-    <p>팀은 이전 버전을 다시 빌드해 배포했고, 인스턴스의 빌드 버전을 맞췄습니다.</p>
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>팀과 함께 Elastic Beanstalk에서 기존 인스턴스와 새 인스턴스가 실행하던 빌드를 대조했습니다. 버전이 다르다는 사실을 확인한 뒤 이전 버전으로 복구했습니다.</p>
+    <h3 id="prevention">배포 버전 고정과 로그 검색 개선</h3><p>GitHub Actions에서 <code>latest</code> 대신 빌드 버전을 명시했습니다. CloudWatch Logs에서 필드를 검색하고 인덱싱할 수 있도록 로그를 JSON으로 바꾸고 심각도별로 로그 레벨을 나눴습니다.</p>
+    <h3 id="onboarding-skill">온보딩 문서 활용</h3><p>NestJS와 GraphQL API, PostgreSQL, DynamoDB, Redis가 각각 맡는 역할을 익히며 참고한 문서를 모았습니다. 팀 문서를 근거로 질문에 답하도록 AI 스킬을 만들었습니다.</p>
   </section>
-  <section class="detail" aria-labelledby="prevention">
-    <h2 id="prevention">배포 버전 고정과 로그 검색 개선</h2>
-    <p>복구 후에는 GitHub Actions에서 <code>latest</code> 태그로 빌드하던 방식을 바꿔, 빌드할 때 버전을 명시하도록 수정했습니다. 스케일 아웃으로 인스턴스가 늘어날 때도 배포한 버전이 실행되도록 했습니다.</p>
-    <p>사용자 문의를 받고 나서야 문제를 알게 된 만큼, 운영 중 이상을 더 쉽게 파악할 수 있도록 로그도 손봤습니다. CloudWatch Logs에서 필요한 필드를 검색하고 인덱싱할 수 있게 로그를 JSON 포맷으로 바꾸고, 심각도에 따라 로그 레벨을 구분했습니다.</p>
-  </section>
-  <section class="detail" aria-labelledby="onboarding-skill">
-    <h2 id="onboarding-skill">온보딩 스킬 제작</h2>
-    <p>이전에는 주로 Spring 기반으로 백엔드를 개발했습니다. 썸원에 합류한 뒤에는 NestJS와 GraphQL로 만든 API부터 PostgreSQL·DynamoDB·Redis가 각각 맡는 역할, AWS 운영 환경까지 익히며 서비스 구조를 파악했습니다.</p>
-    <p>이 과정에서 온보딩에 필요한 문서를 한곳에 모았습니다. 정리한 문서를 AI에 전달하고, 온보딩 중 궁금한 내용을 물으면 AI가 그 문서를 참고해 답할 수 있도록 스킬을 만들었습니다.</p>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>팀이 이전 버전을 재배포해 서로 다른 빌드가 동시에 요청을 받던 상태를 해소했습니다. 이후에는 배포한 빌드를 버전으로 식별하고, 인스턴스가 늘어난 시점의 로그를 필요한 필드로 검색할 수 있게 됐습니다. 온보딩 중에는 모아 둔 문서를 바탕으로 AI에 질문할 수 있게 됐습니다.</p>
   </section>
 </main>
 </body>

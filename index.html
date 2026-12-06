@@ -109,27 +109,41 @@
         <dd>
           <h3><a class="company-link" href="https://www.sumone.co/ko/">썸원(Sumone) <span aria-hidden="true">↗</span></a> 백엔드 개발</h3>
           <ul>
-            <li>커플 다이어리의 질문 콘텐츠, 인앱 결제와 운영 도구를 개발했습니다.</li>
-            <li><a href="/projects/sumone-time-notifications/">질문 알림 문구 실험</a>과 <a href="/projects/onboarding-operations/">배포 장애 대응·온보딩 개선</a>도 맡았습니다.</li>
+            <li><strong>담당업무</strong> — 커플 다이어리 썸원의 질문 콘텐츠, 인앱 결제, 운영 도구를 개발했습니다.</li>
+            <li><strong>문제 상황</strong> — 표현이 달라도 비슷한 답을 유도하는 질문이 반복된다는 문의가 있었습니다.</li>
+            <li><strong>기술적 판단 및 구현</strong> — 새 질문을 등록할 때 임베딩 검색으로 기존 질문 후보를 보여주고, 편집자가 직접 비교하도록 했습니다.</li>
+            <li><strong>결과</strong> — 편집자는 등록 전에 유사 질문을 검토하고, 등록 뒤에는 질문 그룹별로 실제 응답률을 비교할 수 있게 됐습니다.</li>
           </ul>
+          <p><a href="/projects/question-rag/">질문 품질 개선</a>, <a href="/projects/sumone-time-notifications/">질문 알림 실험</a>, <a href="/projects/onboarding-operations/">배포 장애 대응</a></p>
         </dd>
       </div>
       <div>
-        <dt><a class="company-link" href="https://www.nc.com/">NCSOFT <span aria-hidden="true">↗</span></a></dt>
+        <dt><a class="company-link" href="https://www.nc.com/">ncsoft <span aria-hidden="true">↗</span></a></dt>
         <dd>
           <h3>Account Platform 팀</h3>
           <ul>
-            <li>게임 계정의 보안 지표와 운영 도구를 개발하고 신규 게임의 계정 연동을 지원했습니다.</li>
+            <li><strong>담당업무</strong> — 게임 계정의 보안 지표와 운영 도구를 개발하고 신규 게임의 계정 연동을 지원했습니다.</li>
+            <li><strong>문제 상황</strong> — 계정 보안 레벨을 조정하려면 인증 실패가 언제부터 늘었는지 판단할 근거가 필요했습니다.</li>
+            <li><strong>기술적 판단 및 구현</strong> — 보안 로그를 30분 단위로 집계하고 인증 성공과 실패를 함께 조회하도록 구성했습니다.</li>
+            <li><strong>결과</strong> — 운영자는 대시보드와 사내 어드민에서 인증 추이를 확인하고, 누락된 기간의 집계를 다시 만들 수 있게 됐습니다.</li>
           </ul>
+          <p><a href="/projects/account-security-dashboard/">계정 보안 대시보드</a>, <a href="/projects/signup-game-integration/">게임 계정 연동</a></p>
           <h3>금융AI서비스 개발팀</h3>
           <ul>
-            <li>자기자본 투자팀을 위한 금융 데이터 수집과 모델 서빙, <a href="/projects/trade-notifications/">실시간 체결 알림</a>을 개발했습니다.</li>
+            <li><strong>담당업무</strong> — 자기자본 투자팀을 위한 데이터 수집, 모델 서빙, 실시간 체결 알림을 개발했습니다.</li>
+            <li><strong>문제 상황</strong> — 장이 끝나면 증권사에서 실시간 시세와 체결이 들어오지 않아 매매 흐름을 확인하기 어려웠습니다.</li>
+            <li><strong>기술적 판단 및 구현</strong> — 실제 거래 시간과 분리해 시세와 체결 시나리오를 재생하는 모의 투자 서버를 만들었습니다.</li>
+            <li><strong>결과</strong> — 팀원이 장 마감 뒤에도 매매 흐름을 재현하고 테스트할 수 있게 됐습니다.</li>
           </ul>
+          <p><a href="/projects/finance/">금융 데이터와 모의 투자 서버</a>, <a href="/projects/trade-notifications/">실시간 체결 알림</a></p>
           <h3>NLP 서비스 개발팀</h3>
           <ul>
-            <li>AI 프로야구 앱 PAIGE의 초기 개발부터 운영 종료까지 함께했습니다.</li>
-            <li><a href="/projects/group-feed-cache/">홈 피드 추천</a>과 <a href="/projects/team-community/">팀별 팬 커뮤니티</a>, <a href="/projects/push-workers/">경기 알림</a>의 백엔드를 맡았습니다.</li>
+            <li><strong>담당업무</strong> — AI 프로야구 앱 PAIGE의 초기 개발부터 운영 종료까지 중계, 추천 피드, 팬 커뮤니티와 경기 알림 백엔드를 맡았습니다.</li>
+            <li><strong>문제 상황</strong> — 지난 이닝의 기록이 정정되면 당직 개발자가 이미 만든 중계 콘텐츠를 다시 생성해야 했습니다.</li>
+            <li><strong>기술적 판단 및 구현</strong> — 경기당 최대 약 200~300건인 기록 전체를 수집 시점에 대조해 바뀐 기록과 관련 콘텐츠를 찾도록 했습니다.</li>
+            <li><strong>결과</strong> — 지난 이닝의 정정도 중계 문구와 영상에 반영할 수 있게 됐습니다.</li>
           </ul>
+          <p><a href="/projects/paige/">프로야구 중계</a>, <a href="/projects/group-feed-cache/">홈 피드 추천</a>, <a href="/projects/team-community/">팬 커뮤니티</a>, <a href="/projects/push-workers/">경기 알림</a></p>
         </dd>
       </div>
       <div>

@@ -11,19 +11,22 @@
 </head>
 <body><header><a class="brand" href="/">inspire12<span>.</span></a><nav aria-label="주 메뉴"><a href="/projects/">Projects</a><a href="/#career">Career</a><a href="/#contact">Contact</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="https://inspire12.tistory.com/">Blog</a></nav></header>
 <main class="inner case-layout finance-case">
-  <a href="/projects/?team=finance-ai">← NCSOFT · 금융AI서비스 개발팀 프로젝트 목록</a>
+  <a href="/projects/?team=finance-ai">← ncsoft · 금융AI서비스 개발팀 프로젝트 목록</a>
   <div class="case-cover">
-    <p class="eyebrow">NCSOFT · 금융AI서비스 개발팀</p>
+    <p class="eyebrow">ncsoft · 금융AI서비스 개발팀</p>
     <h1>금융 AI 서비스</h1>
-    <p class="lead">주식 데이터 처리와 모델 서빙을 다루며 자기자본 투자 업무를 지원했습니다.</p>
     <div class="tags"><a href="/projects/?tag=%EB%AA%A8%EB%8D%B8+%EC%84%9C%EB%B9%99">#모델 서빙</a><a href="/projects/?tag=%EA%B8%88%EC%9C%B5+%EB%8D%B0%EC%9D%B4%ED%84%B0">#금융 데이터</a><a href="/projects/?tag=Mock+%EC%84%9C%EB%B2%84">#Mock 서버</a></div>
   </div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>자기자본 투자 업무에 쓰이는 금융 데이터 배치를 개발하고, 증권사 시세와 체결을 재현하는 모의 투자 서버를 만들었습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">문제 인식</h2>
-    <p>주식 데이터 배치는 증권시장 일정에 맞춰 실행해야 했습니다. 장이 끝난 뒤에는 실제 시장 이벤트로 매매 흐름을 확인하기도 어려웠습니다.</p>
+    <h2 id="problem">문제 상황</h2>
+    <p>장 시작 전에 수집과 전처리를 마쳐야 했고, 장이 끝나면 실제 시장 이벤트로 매매 흐름을 테스트할 수 없었습니다.</p>
   </section>
   <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">작업 및 결과</h2>
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
     <div class="case-work">
       <section aria-labelledby="market-schedule">
         <h3 id="market-schedule">시장 일정에 맞춘 배치 실행</h3>
@@ -35,9 +38,13 @@
       </section>
       <section aria-labelledby="after-hours-testing">
         <h3 id="after-hours-testing">장 마감 후 매매 테스트</h3>
-        <p>증권사 Open API에서 실시간 시세와 체결을 받을 수 있는 시간이 정해져 있었습니다. 시세·체결 시나리오를 재현하는 모의 투자 서버를 만들어 팀원이 장 마감 뒤에도 매매 흐름을 테스트할 수 있게 했습니다.</p>
+        <p>증권사 Open API에서 실시간 시세와 체결을 받을 수 있는 시간이 정해져 있었습니다. 시세와 체결 시나리오를 재현하는 모의 투자 서버를 만들었습니다.</p>
       </section>
     </div>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>시장 일정에 따라 그날 필요한 배치가 실행됐습니다. 팀원은 장이 끝난 뒤에도 모의 서버로 시세와 체결을 재현해 매매 흐름을 확인할 수 있었습니다.</p>
   </section>
 </main>
 </body>

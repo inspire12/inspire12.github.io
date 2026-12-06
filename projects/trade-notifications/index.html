@@ -10,21 +10,23 @@
 </head>
 <body><header><a class="brand" href="/">inspire12<span>.</span></a><nav aria-label="주 메뉴"><a href="/projects/">Projects</a><a href="/#career">Career</a><a href="/#contact">Contact</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="https://inspire12.tistory.com/">Blog</a></nav></header>
 <main class="inner case-layout">
-  <a href="/projects/?team=finance-ai">← NCSOFT · 금융AI서비스 개발팀 프로젝트 목록</a>
+  <a href="/projects/?team=finance-ai">← ncsoft · 금융AI서비스 개발팀 프로젝트 목록</a>
   <div class="case-cover">
-    <p class="eyebrow">NCSOFT · 금융AI서비스 개발팀</p>
+    <p class="eyebrow">ncsoft · 금융AI서비스 개발팀</p>
     <h1>자기자본 투자: 주식 매매 체결 알림</h1>
-    <p class="lead">한국투자증권에서 실시간으로 받은 체결 정보를 브라우저 알림으로 전달했습니다.</p>
     <div class="tags"><a href="/projects/?tag=%EC%B2%B4%EA%B2%B0+%EC%9D%B4%EB%B2%A4%ED%8A%B8">#체결 이벤트</a><a href="/projects/?tag=%EC%95%8C%EB%A6%BC+%EC%A0%84%EB%8B%AC">#알림 전달</a></div>
   </div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>한국투자증권의 실시간 체결을 수신하는 서버와 사용자 브라우저로 알림을 전달하는 경로를 개발했습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">화면을 닫아 둔 동안에도 발생하는 체결</h2>
-    <p>회사의 자기자본을 운용하면서 주식 주문이 체결되면 바로 확인할 수 있어야 했습니다. 업무 화면에 접속하지 않은 동안 발생한 체결도 나중에 볼 수 있어야 했습니다.</p>
+    <h2 id="problem">문제 상황</h2>
+    <p>투자팀은 접속 중인 화면에서 주문 체결을 바로 확인해야 했고, 화면을 닫은 동안 발생한 체결도 나중에 볼 수 있어야 했습니다.</p>
   </section>
   <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">증권사 연결과 브라우저 전달을 분리</h2>
-    <p>증권사와 알림 서버 사이에는 체결을 계속 수신할 연결이 필요했습니다. 한국투자증권 WebSocket의 Ping/Pong을 처리해 세션을 유지하고, 연결이 끊기면 서버가 재접속하도록 구현했습니다.</p>
-    <p>서버가 체결을 받은 다음에는 사용자의 접속 상태에 따라 전달 경로를 나눴습니다. 접속 중인 브라우저에는 STOMP 구독으로 바로 알렸고, 미접속 상태라면 알림함에 저장해 다음에 화면을 열었을 때 확인할 수 있게 했습니다.</p>
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>증권사 WebSocket은 Ping/Pong으로 세션을 유지하고 연결이 끊기면 서버가 재접속하도록 했습니다. 체결 수신과 사용자 알림 전달을 분리해 접속 중인 브라우저에는 STOMP 구독으로 알리고, 미접속 사용자의 알림은 알림함에 저장했습니다.</p>
     <figure class="case-figure architecture-figure" id="trade-notifications-architecture">
       <div class="diagram-scroll" role="region" tabindex="0" aria-label="자기자본 투자 · 주식 체결 알림 구조도">
         <img src="/media/trade-notifications-architecture.svg?v=205f81e8e2" width="1220" height="408" loading="lazy" alt="한국투자증권 WebSocket의 체결을 알림 서버가 받습니다. 접속 중인 사용자의 알림은 brokerChannel을 통해 메시지 브로커로 들어가고 clientOutboundChannel을 거쳐 구독 중인 브라우저 세션들에 STOMP MESSAGE로 전달됩니다. 미접속 알림은 알림함에 저장하며 다음 접속에서 확인할 수 있습니다.">
@@ -35,6 +37,10 @@
         <a class="diagram-source" href="/media/trade-notifications-architecture.svg?v=205f81e8e2">원본 그림 보기</a>
       </figcaption>
     </figure>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>투자팀은 접속 중에는 체결 사실을 실시간으로 받고, 자리를 비운 동안 발생한 체결은 다음 접속 때 알림함에서 확인할 수 있게 됐습니다.</p>
   </section>
 </main>
 </body>

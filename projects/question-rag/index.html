@@ -14,17 +14,19 @@
   <div class="case-cover">
     <p class="eyebrow">monymony</p>
     <h1>RAG를 활용한 질문 품질 개선</h1>
-    <p class="lead">썸원에서 비슷한 질문을 또 받았다는 문의가 들어왔습니다. 새 질문을 등록하는 시점에 편집자가 의미가 비슷한 기존 질문을 찾아볼 수 있도록 했습니다.</p>
     <div class="tags"><a href="/projects/?tag=%EA%B2%80%EC%83%89+%EC%A6%9D%EA%B0%95+%EC%83%9D%EC%84%B1">#검색 증강 생성</a><a href="/projects/?tag=%EC%A7%88%EB%AC%B8+%ED%92%88%EC%A7%88">#질문 품질</a></div>
   </div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>썸원 콘텐츠 어드민의 유사 질문 검색을 개발하고, 등록한 질문은 그룹별로 묶어 사용자 응답률을 분석했습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">표현이 다른 질문도 검수할 수 있을까</h2>
-    <p>운영자가 문구를 검색해도 같은 단어가 들어 있지 않으면 비슷한 질문을 놓쳤습니다. 사용자가 이미 답한 내용인지 살피려면 두 질문이 어떤 대답을 이끌어내는지 비교해야 했습니다.</p>
+    <h2 id="problem">문제 상황</h2>
+    <p>사용자는 비슷한 질문을 다시 받았다고 했지만, 표현이 다르면 운영자의 문구 검색에서 빠졌습니다. 중복을 걸러내는 것만으로는 어떤 질문에서 답변이 적었는지도 알기 어려웠습니다.</p>
   </section>
   <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">등록 전 검수와 등록 후 평가</h2>
-    <p>질문을 임베딩으로 변환하고 유사도 검색을 콘텐츠 어드민에 연결했습니다. 편집자는 질문을 등록하기 전에 기존 질문 후보를 비교하고, 그대로 쓸지 결정할 수 있게 됐습니다.</p>
-    <p>질문이 재미없다는 의견은 중복 검수만으로 설명하기 어려웠습니다. 질문에 담긴 의미와 대화 의도를 태그로 붙이고, 관련 질문을 그래프로 연결해 그룹을 만들었습니다. 그룹별로 실제 응답률을 비교해 어떤 주제에서 답변이 적었는지 살폈습니다.</p>
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>새 질문과 기존 질문의 임베딩을 비교해 유사 후보를 어드민에 표시했습니다. 등록 여부는 편집자가 결정하도록 했습니다. 등록 후 평가에는 질문의 의미와 대화 의도를 태그로 붙이고, 관련 질문을 그래프로 연결해 그룹을 만들었습니다.</p>
     <figure class="case-figure architecture-figure" id="question-rag-architecture">
       <div class="diagram-scroll" role="region" tabindex="0" aria-label="썸원 · 질문 검수와 품질 평가 구조도">
         <img src="/media/question-rag-architecture.svg?v=6e04b78be7" width="1230" height="513" loading="lazy" alt="새 질문을 임베딩으로 변환한 뒤 기존 질문 임베딩과 유사도를 비교합니다. 콘텐츠 어드민에 표시된 후보를 편집자가 확인하고 등록 여부를 결정합니다. 등록 후에는 질문의 의미와 의도를 태깅해 연관 질문을 그래프로 묶고, 질문 그룹과 실제 사용자 응답률을 대조합니다.">
@@ -35,6 +37,10 @@
         <a class="diagram-source" href="/media/question-rag-architecture.svg?v=6e04b78be7">원본 그림 보기</a>
       </figcaption>
     </figure>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>편집자가 등록 전에 표현이 다른 유사 질문까지 비교할 수 있게 됐습니다. 등록한 질문은 그룹별 실제 응답률을 비교해 답변이 적은 주제를 살펴볼 수 있었습니다.</p>
   </section>
 </main>
 </body>

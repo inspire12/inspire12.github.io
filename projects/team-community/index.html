@@ -10,15 +10,21 @@
 </head>
 <body><header><a class="brand" href="/">inspire12<span>.</span></a><nav aria-label="주 메뉴"><a href="/projects/">Projects</a><a href="/#career">Career</a><a href="/#contact">Contact</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="https://inspire12.tistory.com/">Blog</a></nav></header>
 <main class="inner case-layout">
-  <a href="/projects/?team=nlp-service">← NCSOFT · NLP 서비스 개발팀 프로젝트 목록</a>
-  <div class="case-cover"><p class="eyebrow">NCSOFT · NLP 서비스 개발팀</p>
+  <a href="/projects/?team=nlp-service">← ncsoft · NLP 서비스 개발팀 프로젝트 목록</a>
+  <div class="case-cover"><p class="eyebrow">ncsoft · NLP 서비스 개발팀</p>
   <h1>팀 응원 커뮤니티 피드</h1>
-  <p class="lead">팀별 게시글을 무한 스크롤로 읽고 사진만 따로 모아볼 수 있는 KBO 팬 커뮤니티를 개발했습니다.</p>
   <div class="tags"><a href="/projects/?tag=%EB%AC%B4%ED%95%9C+%EC%8A%A4%ED%81%AC%EB%A1%A4">#무한 스크롤</a><a href="/projects/?tag=%EC%9D%B4%EB%AF%B8%EC%A7%80+%EB%A6%AC%EC%82%AC%EC%9D%B4%EC%A7%95">#이미지 리사이징</a><a href="/projects/?tag=%EB%B9%84%EB%8F%99%EA%B8%B0+%EC%B2%98%EB%A6%AC">#비동기 처리</a></div></div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>팀별 게시글 피드와 사진 모아보기, 댓글과 미디어 공통 API를 개발했습니다. 투표, 이모티콘, 운영자 제재 기능도 맡았습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="media-processing">
-    <h2 id="media-processing">이미지 업로드와 비동기 변환</h2>
-    <p>팬이 올린 사진은 게시글 피드와 이미지 모아보기에서 함께 쓰였습니다. 이미지 처리를 공통 API로 묶고, 업로드와 크기 조정을 분리했습니다. 업로드 요청이 이미지 변환을 마칠 때까지 기다릴 필요가 없도록 했습니다.</p>
-    <p>업로드한 파일은 종류에 따라 후속 작업이 달랐습니다. 이미지는 피드에 쓸 크기로 자동 조정했고, 영상은 비동기로 변환했습니다.</p>
+    <h2 id="media-processing">문제 상황</h2>
+    <p>팬이 올린 사진을 게시글 피드와 사진 모아보기 양쪽에서 사용해야 했습니다. 이미지는 표시 크기를 조정해야 하고, 영상은 별도 변환이 필요했습니다.</p>
+  </section>
+  <section class="detail" aria-labelledby="work-and-result">
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>미디어 처리를 공통 API로 묶고 파일 업로드와 변환을 분리했습니다. 이미지는 피드에 맞게 자동으로 크기를 조정하고 영상은 비동기로 변환했습니다. 여러 서비스에서 쓰이는 댓글도 공통 도메인과 API로 정리했습니다.</p>
     <figure class="case-figure architecture-figure" id="media-architecture">
       <div class="diagram-scroll" role="region" tabindex="0" aria-label="팀 응원 커뮤니티 · 미디어 처리 구조도">
         <img src="/media/team-community-media.svg?v=194702d581" width="1144" height="395" loading="lazy" alt="팬이 파일을 올린 후, 이미지와 영상은 비동기 처리 단계에서 각각 크기 조정과 영상 변환을 거칩니다. 크기를 조정한 이미지는 팀 게시글 피드와 이미지 모아보기에서 사용합니다.">
@@ -30,9 +36,9 @@
       </figcaption>
     </figure>
   </section>
-  <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">커뮤니티 기능과 공통 API</h2>
-    <p>게시글에 댓글을 달고 투표나 이모티콘으로 참여하는 기능, 운영자가 사용자를 제재하는 기능을 만들었습니다. 댓글도 공통 도메인과 API로 정리해 여러 서비스에서 재사용할 수 있게 했습니다.</p>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>사용자는 이미지 크기 조정이 끝날 때까지 업로드 응답을 기다릴 필요가 없어졌습니다. 팬은 팀별 게시글을 무한 스크롤로 읽거나 사진만 모아볼 수 있고, 다른 서비스에서도 댓글 API를 재사용할 수 있게 됐습니다.</p>
   </section>
 </main>
 </body>

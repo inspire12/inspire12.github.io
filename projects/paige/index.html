@@ -11,22 +11,27 @@
 <body>
 <header><a class="brand" href="/">inspire12<span>.</span></a><nav aria-label="주 메뉴"><a href="/projects/">Projects</a><a href="/#career">Career</a><a href="/#contact">Contact</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="https://inspire12.tistory.com/">Blog</a></nav></header>
 <main class="inner case-layout">
-  <a href="/projects/?team=nlp-service">← NCSOFT · NLP 서비스 개발팀 프로젝트 목록</a>
+  <a href="/projects/?team=nlp-service">← ncsoft · NLP 서비스 개발팀 프로젝트 목록</a>
   <div class="case-cover">
-    <p class="eyebrow">NCSOFT · NLP 서비스 개발팀</p>
+    <p class="eyebrow">ncsoft · NLP 서비스 개발팀</p>
     <h1>PAIGE</h1>
-    <p class="lead">KBO 경기 중계와 하이라이트, 팀별 팬 커뮤니티를 제공하는 PAIGE의 백엔드를 개발했습니다.</p>
     <div class="tags"><a href="/projects/?tag=%EC%8B%A4%EC%8B%9C%EA%B0%84+%EA%B2%BD%EA%B8%B0+%EC%A4%91%EA%B3%84">#실시간 경기 중계</a><a href="/projects/?tag=%EC%8A%A4%ED%8F%AC%EC%B8%A0+%EB%8D%B0%EC%9D%B4%ED%84%B0+%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C">#스포츠 데이터 워크플로</a><a href="/projects/?tag=%EC%B6%94%EC%B2%9C+%EB%8D%B0%EC%9D%B4%ED%84%B0+%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">#추천 데이터 파이프라인</a><a href="/projects/?tag=%EC%84%9C%EB%B9%84%EC%8A%A4+%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81">#서비스 모니터링</a><a href="/projects/?tag=Mock+%EC%84%9C%EB%B2%84">#Mock 서버</a></div>
   </div>
   <figure class="case-figure">
     <img src="https://blogfiles.ncsoft.net/news/c657dbbc-45f4-4bfa-9773-4e31cc7cbbed.jpg" alt="보라색 배경의 PAIGE 앱 소개 이미지와 ‘AI가 알려주는 야구 정보’ 문구" width="960" height="640">
     <figcaption><a href="https://about.ncsoft.com/news/article/40186">NC 공식 블로그 · PAIGE 서비스 소개</a></figcaption>
   </figure>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>KBO 중계 백엔드에서 경기 기록 수집과 정정 처리, 중계 콘텐츠 재생성, 모의 경기 서버를 통한 운영 오류 재현을 맡았습니다.</p>
+  </section>
   <section class="detail" id="paige-mock-server" aria-labelledby="paige-capabilities">
-    <h2 id="paige-capabilities">이닝이 끝난 뒤 기록이 바뀌면</h2>
-    <p>기록원이 이전 이닝의 판정을 정정하면 이미 만든 중계 문구와 영상에 옛 기록이 남았습니다. 당직 개발자가 매번 데이터를 다시 생성해야 해서 이 작업의 자동화를 제안했습니다.</p>
-    <p>마지막 이닝만 보면 이전 이닝의 정정을 놓칩니다. 한 경기의 데이터가 많아도 약 200~300건이어서, 수집할 때 당일 경기 API 응답 전체를 DB에 저장한 기록과 비교했습니다. 달라진 내용을 기록하고 정정 유형에 따라 관련 콘텐츠를 다시 생성하도록 했습니다.</p>
-    <p>실제 경기 데이터를 순서대로 재생하는 모의 서버에서 이닝 종료 이벤트 처리가 누락되는 상황을 재현했습니다. 선수 교체와 기록 적재가 잘못되는 오류를 수정하고, 운영 어드민에서도 처리 상태를 확인할 수 있게 했습니다.</p>
+    <h2 id="paige-capabilities">문제 상황</h2>
+    <p>기록원이 지난 이닝의 판정을 정정해도 이미 만든 중계 문구와 영상에는 예전 기록이 남았습니다. 당직 개발자가 콘텐츠를 다시 생성해야 해서 정정 처리를 자동화하자고 제안했습니다.</p>
+  </section>
+  <section class="detail" aria-labelledby="work-and-result">
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>마지막 이닝만 비교하면 이전 이닝의 정정을 놓칩니다. 한 경기의 기록이 많아도 약 200~300건이어서, 수집할 때마다 당일 경기 API 응답 전체와 DB 기록을 비교했습니다. 변경 내역을 남기고 정정 유형에 따라 관련 콘텐츠를 다시 생성하도록 했습니다. 실제 경기 데이터를 순서대로 재생하는 모의 서버에서는 이닝 종료 이벤트가 누락되는 상황을 재현했습니다.</p>
     <figure class="case-figure architecture-figure" id="paige-broadcast-architecture">
       <div class="diagram-scroll" role="region" tabindex="0" aria-label="PAIGE · 경기 기록 정정 구조도">
         <img src="/media/paige-broadcast-architecture.svg?v=04c7ea9052" width="1220" height="520" loading="lazy" alt="PAIGE의 경기 데이터 API가 보낸 당일 경기 전체와 DB의 기존 기록을 비교합니다. 정정 내역에 따라 중계 문구와 영상을 재생성해 앱에 제공하고 운영자는 어드민에서 처리 상태를 확인합니다. 별도 테스트 환경에서는 모의 서버가 실제 경기 기록을 순서대로 재생해 이닝 종료 처리 누락을 재현합니다.">
@@ -37,6 +42,10 @@
         <a class="diagram-source" href="/media/paige-broadcast-architecture.svg?v=04c7ea9052">원본 그림 보기</a>
       </figcaption>
     </figure>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>지난 이닝의 정정도 수집 단계에서 찾아 관련 콘텐츠에 반영할 수 있게 됐습니다. 모의 경기에서 확인한 선수 교체와 기록 적재 오류를 수정했고, 운영자는 어드민에서 처리 상태를 확인할 수 있게 됐습니다.</p>
   </section>
   <section class="detail" aria-labelledby="related-cases">
     <h2 id="related-cases">PAIGE의 다른 백엔드 작업</h2>

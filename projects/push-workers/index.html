@@ -11,17 +11,24 @@
 <body><header><a class="brand" href="/">inspire12<span>.</span></a><nav aria-label="주 메뉴"><a href="/projects/">Projects</a><a href="/#career">Career</a><a href="/#contact">Contact</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="https://inspire12.tistory.com/">Blog</a></nav></header>
 <main class="inner case-layout">
   <a href="/projects/paige/">← PAIGE 프로젝트 보기</a>
-  <div class="case-cover"><p class="eyebrow">NCSOFT · NLP 서비스 개발팀 · PAIGE</p>
+  <div class="case-cover"><p class="eyebrow">ncsoft · NLP 서비스 개발팀 · PAIGE</p>
   <h1>워커 기반 푸시 알림</h1>
-  <p class="lead">경기 전에 어떤 팬에게 어떤 문구를 보낼지는 운영자가 정하고, 실제 발송은 워커가 맡도록 구현했습니다.</p>
   <div class="tags"><a href="/projects/?tag=%EC%9B%8C%EC%BB%A4+%EA%B5%AC%EC%A1%B0">#워커 구조</a><a href="/projects/?tag=%ED%91%B8%EC%8B%9C+%EB%B0%9C%EC%86%A1">#푸시 발송</a></div></div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>PAIGE 경기 알림의 예약과 발송 워커를 구현하고, 발송 후 수집한 사용자 응답을 추천 모델에 전달했습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">경기 일정에 맞춘 발송 예약</h2>
-    <p>경기 일정을 기준으로 스케줄러가 알림을 예약했습니다. 운영자는 어드민에서 대상 그룹별 문구를 수정하거나 예약을 취소할 수 있었습니다.</p>
+    <h2 id="problem">문제 상황</h2>
+    <p>경기 전에 팬 그룹별로 다른 문구를 준비해야 했고, 발송 직전까지 운영자가 문구를 바꾸거나 예약을 취소할 수 있어야 했습니다.</p>
   </section>
   <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">워커 발송과 응답 수집</h2>
-    <p>발송 시점이 되면 워커가 FCM을 통해 대상 그룹에 푸시를 보냈습니다. 발송 이후에는 사용자 응답을 수집해 AI Lab의 추천 모델에 피드백 데이터로 전달했습니다.</p>
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>스케줄러는 경기 일정에 따라 발송을 예약하고, 운영자는 어드민에서 대상 그룹별 문구와 예약을 관리하도록 나눴습니다. 발송 시점이 되면 워커가 FCM으로 해당 그룹에 푸시를 보냈습니다.</p>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>운영자는 이미 예약한 알림도 발송 전에 수정하거나 취소할 수 있었습니다. 발송 뒤 수집한 사용자 응답은 AI Lab의 추천 모델에 피드백 데이터로 전달했습니다.</p>
   </section>
 </main>
 </body>

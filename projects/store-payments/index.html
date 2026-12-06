@@ -14,21 +14,23 @@
   <div class="case-cover">
     <p class="eyebrow">monymony</p>
     <h1>앱스토어 결제 및 환불</h1>
-    <p class="lead">썸원에서 다른 회사와의 콜라보를 위해 스토어 직접 결제를 추가하고, 환불 알림을 서버에서 처리할 수 있도록 연결했습니다.</p>
     <div class="tags"><a href="/projects/?tag=%EC%9D%B8%EC%95%B1+%EA%B2%B0%EC%A0%9C">#인앱 결제</a><a href="/projects/?tag=%ED%99%98%EB%B6%88+%EC%B2%98%EB%A6%AC">#환불 처리</a></div>
   </div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>썸원의 협업 상품에 스토어 직접 결제를 추가하고, Apple과 Google에서 결정한 환불을 앱 서버에 반영하는 연동을 맡았습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">스토어 직접 결제로 달라진 환불 경로</h2>
-    <p>기존에는 사용자가 앱 내 재화인 조약돌을 먼저 구매한 뒤, 조약돌로 상점에서 오브제 등을 샀습니다. 다른 회사와 콜라보를 진행하면서 콜라보 상품을 Apple App Store와 Google Play에서 바로 결제할 수 있도록 기능을 추가했습니다.</p>
-    <p>사용자가 스토어에서 환불을 끝내도 썸원 서버는 그 사실을 별도로 전달받아야 했습니다. 두 스토어는 환불 알림을 보내는 경로와 거래를 식별하는 정보가 달랐습니다.</p>
+    <h2 id="problem">문제 상황</h2>
+    <p>기존에는 앱 내 재화인 조약돌로 상품을 샀습니다. 협업 상품을 스토어에서 직접 결제하면서, 스토어에서 끝난 환불을 썸원에서도 해당 거래에 반영해야 했습니다. 두 스토어의 알림 경로와 거래 식별 정보도 달랐습니다.</p>
+  </section>
+  <section class="detail" aria-labelledby="work-and-result">
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>스토어별 알림의 전달 방식과 거래 식별 필드를 구분했습니다. AWS API Gateway에 환불 알림을 받을 경로를 지정하고, 수신한 거래 정보를 앱 서버의 환불 처리 로직에 연결했습니다.</p>
     <ul class="case-list">
       <li><strong>Apple App Store</strong>는 등록한 서버 URL로 App Store Server Notifications V2를 보냅니다. 스토어가 거래를 환불하면 <code>REFUND</code> 알림이 오고, JWS로 서명된 <code>signedPayload</code>에 알림 유형과 거래 정보가 담깁니다.</li>
       <li><strong>Google Play</strong>는 Cloud Pub/Sub를 통해 실시간 개발자 알림(RTDN)을 보냅니다. <code>VoidedPurchaseNotification</code>에는 구매 토큰, 주문 ID, 상품 유형, 환불 유형이 담깁니다. 전체 거래 상태가 필요하면 Google Play Developer API로 조회합니다.</li>
     </ul>
-  </section>
-  <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">앱 서버의 환불 처리 연결</h2>
-    <p>제가 맡은 부분은 스토어에서 결정한 환불을 썸원에 반영하는 일이었습니다. AWS API Gateway에 환불 알림을 받을 경로를 지정하고, 이 경로로 들어온 거래 정보를 앱 서버의 환불 처리 로직에 연결했습니다.</p>
     <figure class="case-figure architecture-figure" id="refund-architecture">
       <div class="diagram-scroll" role="region" tabindex="0" aria-label="썸원 · 스토어 환불 알림 구조도">
         <img src="/media/store-refund-architecture.svg?v=1c52b00673" width="1090" height="365" loading="lazy" alt="Apple App Store의 서명된 REFUND 알림과 Google Play가 Cloud Pub/Sub로 전달한 RTDN이 AWS API Gateway에 설정한 수신 경로를 거쳐 썸원 앱 서버로 들어갑니다. 앱 서버는 스토어 환불을 거래에 반영합니다.">
@@ -39,6 +41,10 @@
         <a class="diagram-source" href="/media/store-refund-architecture.svg?v=1c52b00673">원본 그림 보기</a>
       </figcaption>
     </figure>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>협업 상품을 Apple App Store와 Google Play에서 바로 구매할 수 있게 됐습니다. 스토어에서 환불을 결정한 거래도 알림을 통해 썸원 서버에 반영할 수 있게 됐습니다.</p>
   </section>
   <section class="detail" aria-labelledby="references">
     <h2 id="references">공식 문서</h2>

@@ -10,22 +10,24 @@
 </head>
 <body><header><a class="brand" href="/">inspire12<span>.</span></a><nav aria-label="주 메뉴"><a href="/projects/">Projects</a><a href="/#career">Career</a><a href="/#contact">Contact</a><a href="/learn/">Learn</a><a href="/apps/">Apps</a><a href="https://inspire12.tistory.com/">Blog</a></nav></header>
 <main class="inner case-layout">
-  <a href="/projects/?team=nlp-service">← NCSOFT · NLP 서비스 개발팀 프로젝트 목록</a>
+  <a href="/projects/?team=nlp-service">← ncsoft · NLP 서비스 개발팀 프로젝트 목록</a>
   <div class="case-cover">
-    <p class="eyebrow">NCSOFT · NLP 서비스 개발팀</p>
+    <p class="eyebrow">ncsoft · NLP 서비스 개발팀</p>
     <h1>추천 피드의 그룹별 캐싱</h1>
-    <p class="lead">사용자가 홈 피드를 열 때마다 만들던 추천을 응원 팀별로 미리 준비했습니다.</p>
     <div class="tags"><a href="/projects/?tag=%EA%B7%B8%EB%A3%B9+%EB%8B%A8%EC%9C%84+%EC%BA%90%EC%8B%B1">#그룹 단위 캐싱</a><a href="/projects/?tag=%EC%B6%94%EC%B2%9C+%ED%94%BC%EB%93%9C">#추천 피드</a></div>
   </div>
+  <section class="detail" aria-labelledby="role">
+    <h2 id="role">담당업무</h2>
+    <p>PAIGE 홈 피드의 추천 지연을 재현하고, 추천 데이터를 만드는 배치와 홈 피드의 조회 경로를 개선했습니다.</p>
+  </section>
   <section class="detail" aria-labelledby="problem">
-    <h2 id="problem">개발 서버에서 재현한 조회 지연</h2>
+    <h2 id="problem">문제 상황</h2>
     <p>홈 피드가 사용자별 추천 API의 응답을 기다리는 동안 서버 스레드도 대기했습니다. 추천 요청이 밀리면 홈 피드까지 타임아웃이 났습니다.</p>
     <p>개발 서버에서 Locust로 홈 피드 API를 호출했습니다. 가상 사용자가 100명을 넘자 밀리초 단위였던 응답 시간이 초 단위로 늘어났습니다.</p>
   </section>
   <section class="detail" aria-labelledby="work-and-result">
-    <h2 id="work-and-result">개인별 실시간 추천에서 응원 팀별 배치로</h2>
-    <p>홈 화면에서 개인마다 다른 추천을 제공하던 범위를 응원 팀 단위로 좁혔습니다. 같은 팀 팬에게 같은 피드를 제공하면, 한 번 계산한 추천 결과를 여러 조회 요청에서 쓸 수 있었습니다.</p>
-    <p>여러 서비스에서 보낸 데이터를 <code>culogger</code>에서 모아 형식을 맞추고 AI 팀의 Curation Platform에 전달했습니다. 추천 결과는 배치로 갱신하고 홈 피드는 팀별 캐시에서 읽도록 바꿨습니다. 외부 추천 API 호출에는 서킷브레이커를 적용해 실패가 반복될 때 추가 호출을 제한했습니다.</p>
+    <h2 id="work-and-result">기술적 판단 및 구현</h2>
+    <p>홈에서는 개인별 추천의 세밀함을 일부 양보하고 응원 팀별로 같은 결과를 제공하기로 했습니다. 여러 서비스의 데이터를 <code>culogger</code>에서 수집해 AI 팀의 Curation Platform에 전달했습니다. 배치가 추천 결과를 갱신하고, 외부 추천 API의 실패가 반복되면 서킷브레이커로 추가 호출을 제한했습니다.</p>
     <figure class="case-figure architecture-figure" id="group-feed-cache-architecture">
       <div class="diagram-scroll" role="region" tabindex="0" aria-label="PAIGE · 추천 피드의 팀별 캐싱 구조도">
         <img src="/media/group-feed-cache-architecture.svg?v=6e94f10a3a" width="1130" height="429" loading="lazy" alt="여러 PAIGE 서비스가 전송한 데이터를 culogger가 수집하고 형식을 맞춰 Curation Platform에 전달합니다. 추천 결과로 배치가 응원 팀별 캐시를 갱신합니다. 사용자가 홈 피드를 요청하면 API는 응원 팀에 해당하는 캐시를 조회합니다.">
@@ -36,6 +38,10 @@
         <a class="diagram-source" href="/media/group-feed-cache-architecture.svg?v=6e94f10a3a">원본 그림 보기</a>
       </figcaption>
     </figure>
+  </section>
+  <section class="detail" aria-labelledby="result">
+    <h2 id="result">결과</h2>
+    <p>팬이 홈을 열면 팀별 캐시에서 추천을 읽습니다. 같은 팀 팬의 요청은 하나의 추천 결과를 재사용하고, 홈 요청이 외부 추천 API의 응답을 기다리던 의존성을 제거했습니다.</p>
   </section>
 </main>
 </body>
